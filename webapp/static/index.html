@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Recap Studio</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <button id="back" class="plain" hidden>Back</button>
+  <h1 id="heading">Recap Studio</h1>
+</header>
+<p id="message" role="alert" hidden></p>
+
+<main>
+  <form id="login" hidden>
+    <label for="code">Access code</label>
+    <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+    <p class="hint">It is shown in the window where you started the app on your PC.</p>
+    <button>Open</button>
+  </form>
+
+  <section id="home" hidden>
+    <form id="create">
+      <label for="name">New project</label>
+      <div class="row">
+        <input id="name" maxlength="100" placeholder="Name of the video" required>
+        <button>Create</button>
+      </div>
+    </form>
+    <ul id="projects"></ul>
+    <p id="no-projects" class="hint" hidden>No projects yet. Create one to add a video.</p>
+  </section>
+
+  <section id="project" hidden>
+    <p id="status" class="status" aria-live="polite"></p>
+    <ol id="steps" hidden></ol>
+    <button id="cancel" class="danger" hidden>Stop</button>
+
+    <div id="add-video" hidden>
+      <label for="file">Video from this phone</label>
+      <input id="file" type="file" accept="video/*">
+      <progress id="upload" max="100" value="0" hidden></progress>
+      <p class="hint">Keep this page open until the upload finishes.</p>
+      <div id="inbox" hidden>
+        <h2>Or a video on the PC</h2>
+        <ul id="inbox-files"></ul>
+      </div>
+      <p class="hint">To list videos already on the PC, put them in the project's <b>inbox</b> folder.</p>
+    </div>
+
+    <div id="parts" hidden>
+      <h2>Videos</h2>
+      <div id="part-list"></div>
+    </div>
+
+    <div id="hooks" hidden>
+      <h2>Hook titles</h2>
+      <p class="hint">Leave one empty for no hook.</p>
+      <div id="hook-list"></div>
+    </div>
+
+    <form id="settings" hidden>
+      <details>
+        <summary>Settings</summary>
+        <label for="hook-mode">Hook</label>
+        <select id="hook-mode">
+          <option value="title">Show as a title</option>
+          <option value="voice">Read aloud</option>
+          <option value="both">Show and read aloud</option>
+          <option value="none">Off</option>
+        </select>
+        <label for="hook-seconds">Title time (seconds)</label>
+        <input id="hook-seconds" type="number" min="0.5" max="15" step="0.5" required>
+        <div id="plan-settings">
+          <label for="episode-seconds">Length of each part (seconds)</label>
+          <input id="episode-seconds" type="number" min="20" max="600" step="1" required>
+          <label for="source-minutes">Source video per part (minutes)</label>
+          <input id="source-minutes" type="number" min="0.5" max="300" step="any" required>
+          <p class="hint">Fewer minutes per part means more parts. After the scripts are written,
+            changes to these two apply when you write new scripts.</p>
+        </div>
+      </details>
+    </form>
+
+    <div class="actions">
+      <button id="write" hidden>Write scripts</button>
+      <button id="render" hidden>Make videos</button>
+      <button id="replan" class="plain" hidden>Write new scripts</button>
+    </div>
+
+    <details id="log-box" hidden>
+      <summary>Details</summary>
+      <pre id="log"></pre>
+    </details>
+    <button id="delete" class="plain danger" hidden>Delete project</button>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

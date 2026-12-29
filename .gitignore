@@ -42,3 +42,8 @@ node_modules/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Web app
+.web_code
+projects/
+inbox/

@@ -46,10 +46,26 @@ Save your video as `source.mp4` in this folder. Optionally add `bgm.mp3` for bac
 - If `audio.wav` is left over from a failed run, delete it before starting a new video.
 - When continuing, leave out the `--force-...` options and keep the others you used.
 
+## Use from your phone
+
+```powershell
+.\.venv\Scripts\python.exe -m webapp
+```
+
+It prints an address and an access code. Open the address on a phone on the same Wi-Fi.
+If Windows Firewall asks, allow **private networks** only.
+
+- Add a video from the phone, or put it in `inbox/` on the PC and choose it in the app.
+- "Write scripts" stops so you can edit the hooks; "Make videos" does the rest.
+- Every video has its own folder in `projects/`. One project runs at a time.
+- Keep the PC awake and the window open. Closing it stops the run; you can continue later.
+- For a new access code, stop the app, delete `.web_code` and start again.
+- The connection is plain HTTP: use it on your own network, and never open the port to the internet.
+
 ## Test
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest test_pipeline -v
+.\.venv\Scripts\python.exe -m unittest test_pipeline test_webapp -v
 ```
 
 The tests work offline and use no API quota. They need `ffmpeg`.

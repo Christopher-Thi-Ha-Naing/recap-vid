@@ -7,7 +7,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+CODE_DIR = Path(__file__).resolve().parent
+# Where source.mp4 and all results are; the web app gives every video its own folder
+BASE_DIR = Path(os.environ.get("RECAP_PROJECT_DIR") or CODE_DIR).resolve()
 HOOK_SETTINGS_PATH = BASE_DIR / ".hook_settings.json"
 HOOK_MODES = ("title", "voice", "both", "none")
 
@@ -55,14 +57,14 @@ def load_episodes(path: Path) -> list[dict]:
 def project_python() -> str:
     """Use the project's .venv Python (where the libraries are installed) if it exists,
     so `python run_pipeline.py` works even when started with the system Python."""
-    for candidate in (BASE_DIR / ".venv" / "Scripts" / "python.exe", BASE_DIR / ".venv" / "bin" / "python"):
+    for candidate in (CODE_DIR / ".venv" / "Scripts" / "python.exe", CODE_DIR / ".venv" / "bin" / "python"):
         if candidate.exists():
             return str(candidate)
     return sys.executable
 
 
 def run_step(script_name: str, args: list[str] | None = None) -> None:
-    script_path = BASE_DIR / script_name
+    script_path = CODE_DIR / script_name
     if not script_path.exists():
         raise FileNotFoundError(f"Missing script: {script_path}")
 
@@ -157,7 +159,7 @@ def cleanup_temp_files() -> None:
         audio_wav.unlink()
         print("[CLEAN] removed audio.wav")
         removed += 1
-    pycache = BASE_DIR / "__pycache__"
+    pycache = CODE_DIR / "__pycache__"
     if pycache.exists():
         shutil.rmtree(pycache)
         removed += 1
@@ -224,6 +226,12 @@ def main() -> None:
         default="transcribe",
         help="Start from a specific step (default: transcribe)",
     )
+    parser.add_argument(
+        "--until-step",
+        choices=["transcribe", "plan", "review", "voices", "srt", "render"],
+        default="render",
+        help="Stop after a specific step (default: render)",
+    )
     parser.add_argument("--force-transcribe", action="store_true")
     parser.add_argument("--force-plan", action="store_true")
     parser.add_argument("--force-review", action="store_true")
@@ -274,6 +282,9 @@ def main() -> None:
 
     order = ["transcribe", "plan", "review", "voices", "srt", "render"]
     start_idx = order.index(args.from_step)
+    stop_idx = order.index(args.until_step) + 1
+    if stop_idx <= start_idx:
+        parser.error("--until-step must not come before --from-step")
 
     transcript_path = BASE_DIR / "transcript.json"
     draft_path = BASE_DIR / "episodes.json"
@@ -283,7 +294,7 @@ def main() -> None:
     print(f"[HOOK] mode={args.hook}, title seconds={args.hook_seconds}")
 
     hooks_asked = False
-    for step in order[start_idx:]:
+    for step in order[start_idx:stop_idx]:
         # Pause once, after review and before voices/srt/render, to edit the hooks
         if (
             step in ("voices", "srt", "render")
@@ -352,6 +363,10 @@ def main() -> None:
             run_step("render_all_parts.py")
             if all_renders_exist(reviewed_path):
                 HOOK_SETTINGS_PATH.write_text(json.dumps(hook_settings), encoding="utf-8")
+
+    if args.until_step != "render":
+        print(f"\n[DONE] Stopped after {args.until_step}.")
+        return
 
     if args.no_cleanup:
         print("[CLEAN] skipped (--no-cleanup)")

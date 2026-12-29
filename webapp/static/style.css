@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f9; --card: #fff; --text: #17203a; --soft: #59637c; --line: #cfd5e2;
+  --main: #14213d; --on-main: #fff; --accent: #f2b600; --danger: #b3261e; --ok: #1c7a45;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1424; --card: #18213a; --text: #edf0f8; --soft: #a6b0c8; --line: #35405f;
+    --main: #f2b600; --on-main: #14213d; --danger: #ff9b93; --ok: #74d39c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 system-ui, "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+}
+header {
+  display: flex; align-items: center; gap: 12px; background: #14213d; color: #fff;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 3px solid var(--accent);
+}
+header h1 { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+header button.plain { color: #fff; border-color: #ffffff66; }
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
+h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+label { display: block; font-weight: 600; margin: 16px 0 6px; }
+input, select, textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px; font: inherit; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}
+textarea { resize: vertical; line-height: 1.8; }
+button, a.button {
+  display: inline-block; min-height: 46px; padding: 10px 18px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-weight: 600; text-align: center; text-decoration: none;
+  color: var(--on-main); background: var(--main); border: 1px solid var(--main);
+}
+button.plain { color: var(--text); background: transparent; border-color: var(--line); }
+button.danger { color: var(--danger); background: transparent; border-color: var(--danger); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; gap: 8px; }
+.row input { min-width: 0; }
+.hint { color: var(--soft); font-size: .9rem; margin: 8px 0; }
+.status { font-size: 1.1rem; font-weight: 600; margin: 4px 0 12px; }
+.actions { display: grid; gap: 10px; margin: 20px 0; }
+#message { margin: 0; padding: 12px 16px; background: var(--danger); color: var(--bg); }
+ul { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 8px; }
+li > button.item {
+  width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left;
+  color: var(--text); background: var(--card); border-color: var(--line);
+}
+.item span:first-child { overflow-wrap: anywhere; min-width: 0; }
+.item span:last-child { color: var(--soft); font-weight: 400; white-space: nowrap; }
+#steps { list-style: none; margin: 0 0 16px; padding: 0; }
+#steps li { padding: 8px 0 8px 14px; border-left: 4px solid var(--line); color: var(--soft); }
+#steps li.done { border-color: var(--ok); }
+#steps li.now { border-color: var(--accent); color: var(--text); font-weight: 600; }
+progress { width: 100%; height: 14px; margin-top: 12px; accent-color: var(--accent); }
+video { width: 100%; max-height: 70vh; background: #000; border-radius: 8px; }
+.part { margin-bottom: 24px; }
+.part h3 { font-size: 1rem; margin: 0 0 8px; }
+.part a { margin-top: 8px; width: 100%; }
+details { margin: 16px 0; }
+summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; padding: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+}

@@ -11,7 +11,7 @@ from google import genai
 from pydantic import BaseModel
 
 from plan_episodes import CJK, ask
-from recap_common import compact_len
+from recap_common import BASE_DIR, compact_len
 
 DEFAULT_REVIEW_MODEL = "gemini-3.8-flash"
 EPISODES_PER_CALL = 4
@@ -107,8 +107,8 @@ def review_batch(client, model: str, batch: list[dict]) -> list[dict]:
 
 
 def main() -> None:
-    base_dir = Path(__file__).resolve().parent
-    load_env_file(base_dir / ".env")
+    base_dir = BASE_DIR
+    load_env_file()
 
     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not api_key:

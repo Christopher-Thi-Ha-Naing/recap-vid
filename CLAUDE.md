@@ -5,7 +5,7 @@ See README.md for the steps, setup and commands.
 
 ## Commands
 - Python: always `.\.venv\Scripts\python.exe` (Windows, PowerShell)
-- Tests: `.\.venv\Scripts\python.exe -m unittest test_pipeline -v` (offline, seconds). Run after every code change.
+- Tests: `.\.venv\Scripts\python.exe -m unittest test_pipeline test_webapp -v` (offline, seconds). Run after every code change.
 - Pipeline: `run_pipeline.py`. It uses Gemini quota, takes a long time and can move or
   replace results, so ask before running it.
 
@@ -19,6 +19,7 @@ See README.md for the steps, setup and commands.
 - `recap_common.py`: length budget, voices, timeline, SRT; its docstring lists settings
 - `hook_utils.py`: hook title / spoken hook settings
 - `gemini_retry.py`: Gemini calls, retries, daily-limit stop
+- `webapp/`: FastAPI server and phone page. `projects.py` (folders), `jobs.py` (one run at a time), `server.py` (API), `static/` (page)
 - `plan_episodes.py`: transcript windows -> notes -> story guide -> episode scripts
 
 ## Rules that must stay true
@@ -29,11 +30,12 @@ See README.md for the steps, setup and commands.
 - Read and write text as UTF-8; the content is Burmese.
 - `work/gemini_cache` lets an interrupted run continue without repeating Gemini calls.
 
-## Current limits
-- All paths are fixed to this folder: one video and one run at a time.
-- Before running the pipeline or editing its scripts, check that no run is active.
+## Web app
+- `RECAP_PROJECT_DIR` tells the pipeline which folder to use. Data paths use `BASE_DIR`; code and `.env` use `CODE_DIR`.
+- The app runs `run_pipeline.py` twice: `--until-step review`, then `--from-step voices` after the hooks are edited.
+- Every `/api/` route except login must depend on `signed_in`; a test checks this.
+- The page must put text in with `textContent`, never `innerHTML`.
+- It is for a home network only: plain HTTP with one access code.
 
-## Next: mobile web app
-Planned: a FastAPI server on the PC that runs the pipeline, plus a mobile web page to upload
-a video, follow progress, edit hooks, and preview or download parts. Not built yet.
-It needs a folder per project, one job at a time, and hook editing without terminal input.
+## Before you change things
+- One run at a time per folder. Before running the pipeline or editing its scripts, check that no run is active.

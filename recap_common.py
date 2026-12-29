@@ -3,8 +3,9 @@
 Settings (environment variables, all optional):
   EPISODE_SECONDS         spoken length to aim for per episode (default 90)
   EPISODE_SOURCE_SECONDS  how much source video one episode retells (default 300)
+  RECAP_PROJECT_DIR       folder with source.mp4 and all results (default: this folder)
   TTS_VOICE / TTS_RATE    narrator voice and rate (default my-MM-ThihaNeural, +30%)
-An optional voices.json next to this file overrides voices, see load_voice_config().
+An optional voices.json in the project folder overrides voices, see load_voice_config().
 """
 import hashlib
 import json
@@ -13,7 +14,8 @@ import re
 import subprocess
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+CODE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(os.environ.get("RECAP_PROJECT_DIR") or CODE_DIR).resolve()
 
 NARRATOR = "narrator"
 DIALOGUE = "dialogue"

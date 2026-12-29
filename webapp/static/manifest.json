@@ -1,0 +1,9 @@
+{
+  "name": "Recap Studio",
+  "short_name": "Recap",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#14213d",
+  "theme_color": "#14213d",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

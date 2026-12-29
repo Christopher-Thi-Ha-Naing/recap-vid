@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 
 from gemini_retry import generate_json
 from recap_common import (
-    BASE_DIR, DIALOGUE, MAX_DIALOGUE_SHARE, NARRATOR, SPEED,
+    BASE_DIR, CODE_DIR, DIALOGUE, MAX_DIALOGUE_SHARE, NARRATOR, SPEED,
     char_budget, compact_len, episode_seconds, episode_source_seconds, get_duration,
 )
 
@@ -352,7 +352,7 @@ def plan(client, model: str, notes_model: str, transcript: dict) -> list[dict]:
 
 
 def main() -> None:
-    load_dotenv(BASE_DIR / ".env")
+    load_dotenv(CODE_DIR / ".env")
     transcript = json.loads((BASE_DIR / "transcript.json").read_text(encoding="utf-8"))
     source_mp4 = BASE_DIR / "source.mp4"
     if "source_duration" not in transcript and source_mp4.exists():
