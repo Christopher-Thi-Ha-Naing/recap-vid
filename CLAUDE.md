@@ -35,6 +35,7 @@ See README.md for the steps, setup and commands.
 - The app runs `run_pipeline.py` twice: `--until-step review`, then `--from-step voices` after the hooks are edited.
 - Every `/api/` route except login must depend on `signed_in`; a test checks this.
 - The page must put text in with `textContent`, never `innerHTML`.
+- The page is in English and Burmese: show text with `label()` or `t()` and add the Burmese to `static/i18n.js`. A test checks this.
 - It is for a home network only: plain HTTP with one access code.
 
 ## Before you change things

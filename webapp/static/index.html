@@ -12,95 +12,97 @@
 </head>
 <body>
 <header>
-  <button id="back" class="plain" hidden>Back</button>
+  <button id="back" class="plain" hidden data-t>Back</button>
   <h1 id="heading">Recap Studio</h1>
+  <button id="language" class="plain" type="button"></button>
 </header>
 <p id="message" role="alert" hidden></p>
 
 <main>
   <form id="login" hidden>
-    <label for="code">Access code</label>
+    <label for="code" data-t>Access code</label>
     <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-    <p class="hint">It is shown in the window where you started the app on your PC.</p>
-    <button>Open</button>
+    <p class="hint" data-t>It is shown in the window where you started the app on your PC.</p>
+    <button data-t>Open</button>
   </form>
 
   <section id="home" hidden>
     <form id="create">
-      <label for="name">New project</label>
+      <label for="name" data-t>New project</label>
       <div class="row">
-        <input id="name" maxlength="100" placeholder="Name of the video" required>
-        <button>Create</button>
+        <input id="name" maxlength="100" placeholder="Name of the video" data-t-placeholder="Name of the video" required>
+        <button data-t>Create</button>
       </div>
     </form>
     <ul id="projects"></ul>
-    <p id="no-projects" class="hint" hidden>No projects yet. Create one to add a video.</p>
+    <p id="no-projects" class="hint" hidden data-t>No projects yet. Create one to add a video.</p>
   </section>
 
   <section id="project" hidden>
     <p id="status" class="status" aria-live="polite"></p>
     <ol id="steps" hidden></ol>
-    <button id="cancel" class="danger" hidden>Stop</button>
+    <button id="cancel" class="danger" hidden data-t>Stop</button>
 
     <div id="add-video" hidden>
-      <label for="file">Video from this phone</label>
+      <label for="file" data-t>Video from this phone</label>
       <input id="file" type="file" accept="video/*">
       <progress id="upload" max="100" value="0" hidden></progress>
-      <p class="hint">Keep this page open until the upload finishes.</p>
+      <p class="hint" data-t>Keep this page open until the upload finishes.</p>
       <div id="inbox" hidden>
-        <h2>Or a video on the PC</h2>
+        <h2 data-t>Or a video on the PC</h2>
         <ul id="inbox-files"></ul>
       </div>
-      <p class="hint">To list videos already on the PC, put them in the project's <b>inbox</b> folder.</p>
+      <p class="hint" data-t>To list videos already on the PC, put them in the project's inbox folder.</p>
     </div>
 
     <div id="parts" hidden>
-      <h2>Videos</h2>
+      <h2 data-t>Videos</h2>
       <div id="part-list"></div>
     </div>
 
     <div id="hooks" hidden>
-      <h2>Hook titles</h2>
-      <p class="hint">Leave one empty for no hook.</p>
+      <h2 data-t>Hook titles</h2>
+      <p class="hint" data-t>Leave one empty for no hook.</p>
       <div id="hook-list"></div>
     </div>
 
     <form id="settings" hidden>
       <details>
-        <summary>Settings</summary>
-        <label for="hook-mode">Hook</label>
+        <summary data-t>Settings</summary>
+        <label for="hook-mode" data-t>Hook</label>
         <select id="hook-mode">
-          <option value="title">Show as a title</option>
-          <option value="voice">Read aloud</option>
-          <option value="both">Show and read aloud</option>
-          <option value="none">Off</option>
+          <option value="title" data-t>Show as a title</option>
+          <option value="voice" data-t>Read aloud</option>
+          <option value="both" data-t>Show and read aloud</option>
+          <option value="none" data-t>Off</option>
         </select>
-        <label for="hook-seconds">Title time (seconds)</label>
+        <label for="hook-seconds" data-t>Title time (seconds)</label>
         <input id="hook-seconds" type="number" min="0.5" max="15" step="0.5" required>
         <div id="plan-settings">
-          <label for="episode-seconds">Length of each part (seconds)</label>
+          <label for="episode-seconds" data-t>Length of each part (seconds)</label>
           <input id="episode-seconds" type="number" min="20" max="600" step="1" required>
-          <label for="source-minutes">Source video per part (minutes)</label>
+          <label for="source-minutes" data-t>Source video per part (minutes)</label>
           <input id="source-minutes" type="number" min="0.5" max="300" step="any" required>
-          <p class="hint">Fewer minutes per part means more parts. After the scripts are written,
+          <p class="hint" data-t>Fewer minutes per part means more parts. After the scripts are written,
             changes to these two apply when you write new scripts.</p>
         </div>
       </details>
     </form>
 
     <div class="actions">
-      <button id="write" hidden>Write scripts</button>
-      <button id="render" hidden>Make videos</button>
-      <button id="replan" class="plain" hidden>Write new scripts</button>
+      <button id="write" hidden data-t>Write scripts</button>
+      <button id="render" hidden data-t>Make videos</button>
+      <button id="replan" class="plain" hidden data-t>Write new scripts</button>
     </div>
 
     <details id="log-box" hidden>
-      <summary>Details</summary>
+      <summary data-t>Details</summary>
       <pre id="log"></pre>
     </details>
-    <button id="delete" class="plain danger" hidden>Delete project</button>
+    <button id="delete" class="plain danger" hidden data-t>Delete project</button>
   </section>
 </main>
+<script src="/static/i18n.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>

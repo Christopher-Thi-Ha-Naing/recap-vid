@@ -97,7 +97,7 @@ def page():
 
 
 @app.get("/static/{name}")
-def static_file(name: Literal["app.js", "style.css", "manifest.json", "icon.svg"]):
+def static_file(name: Literal["app.js", "i18n.js", "style.css", "manifest.json", "icon.svg"]):
     return FileResponse(STATIC / name, headers={"Cache-Control": "no-cache"})
 
 

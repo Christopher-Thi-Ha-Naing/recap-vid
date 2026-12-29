@@ -19,8 +19,9 @@ header {
   display: flex; align-items: center; gap: 12px; background: #14213d; color: #fff;
   padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 3px solid var(--accent);
 }
-header h1 { font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
-header button.plain { color: #fff; border-color: #ffffff66; }
+header h1 { flex: 1; min-width: 0; font-size: 1.15rem; margin: 0; overflow-wrap: anywhere; }
+header button.plain { color: #fff; border-color: #ffffff66; padding: 8px 12px; white-space: nowrap; }
+:lang(my) { line-height: 1.8; }
 main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
 h2 { font-size: 1.05rem; margin: 28px 0 8px; }
 label { display: block; font-weight: 600; margin: 16px 0 6px; }
@@ -40,6 +41,7 @@ button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .row { display: flex; gap: 8px; }
 .row input { min-width: 0; }
+.row button { white-space: nowrap; }
 .hint { color: var(--soft); font-size: .9rem; margin: 8px 0; }
 .status { font-size: 1.1rem; font-weight: 600; margin: 4px 0 12px; }
 .actions { display: grid; gap: 10px; margin: 20px 0; }

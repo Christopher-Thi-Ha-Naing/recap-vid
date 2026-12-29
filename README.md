@@ -57,6 +57,7 @@ If Windows Firewall asks, allow **private networks** only.
 
 - Add a video from the phone, or put it in `inbox/` on the PC and choose it in the app.
 - "Write scripts" stops so you can edit the hooks; "Make videos" does the rest.
+- The button at the top right switches between English and Burmese.
 - Every video has its own folder in `projects/`. One project runs at a time.
 - Keep the PC awake and the window open. Closing it stops the run; you can continue later.
 - For a new access code, stop the app, delete `.web_code` and start again.

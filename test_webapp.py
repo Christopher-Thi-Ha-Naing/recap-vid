@@ -1,5 +1,6 @@
 """Web app checks with a fake pipeline (no Gemini, no edge-tts). Run: python -m unittest test_webapp -v"""
 import json
+import re
 import subprocess
 import tempfile
 import time
@@ -171,6 +172,29 @@ class WebApp(unittest.TestCase):
         self.assertEqual(
             self.client.post(base + "/source-from-pc", json={"name": "a.mp4"}).json()["state"], "ready")
         self.assertTrue(video.exists())
+
+
+class Languages(unittest.TestCase):
+    def test_every_text_has_burmese(self):
+        read = lambda name: (server.STATIC / name).read_text(encoding="utf-8")
+        table = read("i18n.js").split("const BURMESE = {")[1].split("\n};")[0]
+        pairs = [json.loads(f"[{k}, {v}]") for k, v in re.findall(r'^  ("(?:[^"\\\\]|\\\\.)*"): (".*"),$', table, re.M)]
+        burmese = dict(pairs)
+        self.assertEqual(len(burmese), len(pairs), "a text is listed twice")
+
+        html = re.findall(r"<\w+[^>]* data-t>([^<]+)<", read("index.html"))
+        used = {" ".join(text.split()) for text in html}
+        used |= set(re.findall(r'data-t-placeholder="([^"]+)"', read("index.html")))
+        source = Path(server.__file__).read_text(encoding="utf-8")
+        used |= set(re.findall(r'HTTPException\(\d+, "([^"]+)"\)', source))
+        script = [json.loads(s) for s in re.findall(r'"(?:[^"\\\\\n]|\\\\.)*"', read("app.js"))]
+        used |= {s for s in script if re.match(r"[A-Z][a-z]+", s) and s not in ("Content-Type", "Recap Studio")}
+
+        self.assertGreater(len(used), 70)
+        self.assertEqual(used - set(burmese), set(), "no Burmese for these")
+        self.assertEqual(set(burmese) - used, set(), "not used any more")
+        for english, text in burmese.items():
+            self.assertEqual(re.findall(r"\{\w+\}", english), re.findall(r"\{\w+\}", text))
 
 
 if __name__ == "__main__":

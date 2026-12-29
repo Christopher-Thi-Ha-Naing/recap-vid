@@ -23,14 +23,14 @@ function element(tag, props = {}, ...children) {
 }
 
 function say(text) {
-  $("message").textContent = text || "";
+  label($("message"), text || "");
   $("message").hidden = !text;
   if (text) window.scrollTo(0, 0);
 }
 
 function errorText(data) {
   if (typeof data?.detail === "string") return data.detail;
-  if (Array.isArray(data?.detail)) return data.detail.map((d) => d.msg).join(". ");
+  if (Array.isArray(data?.detail)) return "Something entered is not valid";
   return "Something went wrong on the PC";
 }
 
@@ -86,7 +86,7 @@ async function openHome() {
   $("no-projects").hidden = projects.length > 0;
   $("projects").replaceChildren(...projects.map((p) => {
     const button = element("button", { className: "item", type: "button" },
-      element("span", { textContent: p.name }), element("span", { textContent: STATES[p.state] }));
+      element("span", { textContent: p.name }), label(element("span"), STATES[p.state]));
     button.onclick = () => { location.hash = p.id; };
     return element("li", {}, button);
   }));
@@ -111,7 +111,7 @@ function draw(project, first = false) {
   const stopped = state === "failed" || state === "cancelled";
 
   $("heading").textContent = project.name;
-  $("status").textContent = STATES[state];
+  label($("status"), STATES[state]);
   $("add-video").hidden = hasVideo;
   $("cancel").hidden = !running;
   $("delete").hidden = running;
@@ -125,10 +125,10 @@ function draw(project, first = false) {
   if (first || before?.state === "empty") fillSettings(project.options);
 
   $("write").hidden = running || !hasVideo || hasScripts;
-  $("write").textContent = stopped ? "Continue" : "Write scripts";
+  label($("write"), stopped ? "Continue" : "Write scripts");
   $("render").hidden = running || !hasScripts;
-  $("render").textContent =
-    stopped && phase === "video" ? "Continue" : state === "done" ? "Make videos again with changes" : "Make videos";
+  label($("render"),
+    stopped && phase === "video" ? "Continue" : state === "done" ? "Make videos again with changes" : "Make videos");
   $("replan").hidden = running || !hasScripts;
 
   drawParts(project, before);
@@ -158,9 +158,9 @@ function drawSteps({ state, phase, progress }) {
   const steps = STEPS[phase];
   const at = steps.findIndex(([key]) => key === progress.step);
   $("steps").hidden = state !== "running";
-  $("steps").replaceChildren(...steps.map(([, label], i) => {
+  $("steps").replaceChildren(...steps.map(([, text], i) => {
     const percent = i === at && progress.percent !== null ? ` (${progress.percent}%)` : "";
-    return element("li", { className: i < at ? "done" : i === at ? "now" : "", textContent: label + percent });
+    return element("li", { className: i < at ? "done" : i === at ? "now" : "" }, label(element("span"), text), percent);
   }));
 }
 
@@ -170,9 +170,9 @@ function drawHooks(episodes, key) {
     const id = "hook-" + ep.part;
     const box = element("textarea", { id, value: ep.hook, rows: 2, maxLength: 300 });
     box.dataset.part = ep.part;
-    const label = element("label", { htmlFor: id, textContent: `Part ${ep.part}` });
+    const name = label(element("label", { htmlFor: id }), "Part {n}", { n: ep.part });
     const title = element("p", { className: "hint", textContent: ep.title, hidden: !ep.title });
-    return element("div", {}, label, title, box);
+    return element("div", {}, name, title, box);
   }));
 }
 
@@ -187,9 +187,9 @@ function drawParts(project, before) {
   $("part-list").replaceChildren(...project.parts.map((n) => {
     const url = `/api/projects/${project.id}/parts/${n}?v=${version}`;
     return element("div", { className: "part" },
-      element("h3", { textContent: `Part ${n}` }),
+      label(element("h3"), "Part {n}", { n }),
       element("video", { src: url + "#t=0.1", controls: true, preload: "metadata", playsInline: true }),
-      element("a", { className: "button", href: url + "&download=true", textContent: "Download" }));
+      label(element("a", { className: "button", href: url + "&download=true" }), "Download"));
   }));
 }
 
@@ -238,11 +238,11 @@ async function drawInbox() {
       element("span", { textContent: file.name }),
       element("span", { textContent: `${Math.max(1, Math.round(file.size / 1e6))} MB` }));
     button.onclick = () => act(button, async () => {
-      $("status").textContent = "Copying the video";
+      label($("status"), "Copying the video");
       try {
         draw(await api("POST", `/projects/${id}/source-from-pc`, { name: file.name }));
       } finally {
-        if (current?.state === "empty") $("status").textContent = STATES.empty;
+        if (current?.state === "empty") label($("status"), STATES.empty);
       }
     });
     return element("li", {}, button);
@@ -256,7 +256,7 @@ function upload(id, file) {
     request.upload.onprogress = (e) => {
       const percent = Math.round(e.loaded / e.total * 100);
       $("upload").value = percent;
-      $("status").textContent = percent < 100 ? `Uploading ${percent}%` : "Checking the video";
+      label($("status"), percent < 100 ? "Uploading {n}%" : "Checking the video", { n: percent });
     };
     request.onload = () => {
       let data = null;
@@ -281,7 +281,7 @@ $("file").onchange = () => act($("file"), async () => {
     $("upload").hidden = true;
     $("upload").value = 0;
     $("file").value = "";
-    if (current?.state === "empty") $("status").textContent = STATES.empty;
+    if (current?.state === "empty") label($("status"), STATES.empty);
   }
 });
 
@@ -307,17 +307,17 @@ $("settings").onsubmit = (event) => event.preventDefault();
 $("write").onclick = () => act($("write"), () => start("script"));
 $("render").onclick = () => act($("render"), () => start("video"));
 $("replan").onclick = () => {
-  if (confirm("Write new scripts? This uses Gemini quota. The current videos move to an old folder on the PC.")) {
+  if (confirm(t("Write new scripts? This uses Gemini quota. The current videos move to an old folder on the PC."))) {
     act($("replan"), () => start("script", true));
   }
 };
 $("cancel").onclick = () => {
-  if (confirm("Stop this run? You can continue it later.")) {
+  if (confirm(t("Stop this run? You can continue it later."))) {
     act($("cancel"), async () => draw(await api("POST", `/projects/${current.id}/cancel`)));
   }
 };
 $("delete").onclick = () => {
-  if (confirm(`Delete "${current.name}" with its video and all results? This cannot be undone.`)) {
+  if (confirm(t("Delete \"{name}\" with its video and all results? This cannot be undone.", { name: current.name }))) {
     act($("delete"), async () => {
       const id = current.id;
       $("part-list").replaceChildren(); // lets go of the video files first
@@ -332,7 +332,7 @@ $("back").onclick = () => { location.hash = ""; };
 async function route() {
   if (uploading) {
     if (location.hash.slice(1) === current?.id) return;
-    if (!confirm("Stop the upload?")) {
+    if (!confirm(t("Stop the upload?"))) {
       location.hash = current.id;
       return;
     }
