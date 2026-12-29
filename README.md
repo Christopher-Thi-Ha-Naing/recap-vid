@@ -3,6 +3,8 @@
 Turns one long video into a series of short vertical (1080x1920) recap videos with
 Burmese narration, character voices, subtitles and a hook title.
 
+Run it from the command line, or from your phone with the web app (English and Burmese).
+
 ## How it works
 
 | Step | Script | Result |
@@ -46,7 +48,7 @@ Save your video as `source.mp4` in this folder. Optionally add `bgm.mp3` for bac
 - If `audio.wav` is left over from a failed run, delete it before starting a new video.
 - When continuing, leave out the `--force-...` options and keep the others you used.
 
-## Use from your phone
+## Web app (phone or PC)
 
 ```powershell
 .\.venv\Scripts\python.exe -m webapp
@@ -55,13 +57,44 @@ Save your video as `source.mp4` in this folder. Optionally add `bgm.mp3` for bac
 It prints an address and an access code. Open the address on a phone on the same Wi-Fi.
 If Windows Firewall asks, allow **private networks** only.
 
-- Add a video from the phone, or put it in `inbox/` on the PC and choose it in the app.
-- "Write scripts" stops so you can edit the hooks; "Make videos" does the rest.
-- The button at the top right switches between English and Burmese.
-- Every video has its own folder in `projects/`. One project runs at a time.
-- Keep the PC awake and the window open. Closing it stops the run; you can continue later.
+| Option | Use |
+|---|---|
+| `--local-only` | Open it on this PC only, not on phones |
+| `--port 8080` | Use another port (default: 8000) |
+
+### Making videos
+
+1. **Create a project.** Every video has its own folder in `projects/`.
+2. **Add the video:** upload it from the phone, or put it in `inbox/` on the PC and choose it.
+3. **Write scripts:** transcribes the video and writes the parts with Gemini, then stops.
+4. **Edit the hook titles** and, if you like, the settings.
+5. **Make videos:** records the voices and renders the parts. This does not use Gemini.
+6. **Watch or download** each part.
+
+The button at the top right switches between English and Burmese.
+
+### Good to know
+
+- One project runs at a time. **Stop** keeps finished work, and **Continue** carries on from there.
+- Keep the PC awake and the app window open. Closing it stops the run.
+- If Gemini's daily limit is reached, continue after it resets. Saved answers are reused.
+- For background music, put `bgm.mp3` in the project's folder in `projects/`.
 - For a new access code, stop the app, delete `.web_code` and start again.
 - The connection is plain HTTP: use it on your own network, and never open the port to the internet.
+- If something fails, open **Details** on the project page to see the log.
+
+### Frontend files
+
+Plain HTML, CSS and JavaScript in `webapp/static/`, with no build step. Edit a file and
+reload the page.
+
+| File | What it is |
+|---|---|
+| `index.html` | All the screens |
+| `style.css` | The look, with light and dark mode |
+| `app.js` | What the screens do, and the calls to the server |
+| `i18n.js` | The Burmese text and the language button |
+| `manifest.json`, `icon.svg` | Name and icon for the home screen |
 
 ## Test
 
