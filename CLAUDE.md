@@ -35,18 +35,21 @@ See README.md for the steps, setup and commands.
 - `projects.py`: project folders and `project.json`. `jobs.py`: runs the pipeline, one job at a time. `server.py`: login and API.
 - `RECAP_PROJECT_DIR` tells the pipeline which folder to use. Data paths use `BASE_DIR`; code and `.env` use `CODE_DIR`.
 - The app runs `run_pipeline.py` twice: `--until-step review`, then `--from-step voices` after the hooks are edited.
-- Project states: empty, ready, running, review, done, failed, cancelled. A new one needs a label in `STATES` in `app.js`.
+- Project states: empty, ready, running, review, done, failed, cancelled. A new one needs a label in `STATES` and a hint in `NEXT` in `app.js`.
 - Progress is read from the pipeline's `=== [RUN]` and `[PROGRESS]` lines; keep their format.
 - Every `/api/` route except login must depend on `signed_in`; a test checks this.
 - It is for a home network only: plain HTTP with one access code.
 
 ## Web app: frontend (`webapp/static/`)
 - Plain HTML, CSS and JavaScript: no framework, build step or outside scripts and fonts.
-- One page with three views (`login`, `home`, `project`). `route()` picks one from the URL hash; `draw()` shows a project.
+- One page with four views (`login`, `about`, `home`, `project`). `route()` picks one from the URL hash; `draw()` shows a project.
+  `login` and `about` share the introduction (`#welcome` and the `#about` section).
+- Header, footer and the `ask()` dialog are shared by all views. Use `ask()`, not `confirm()`.
+- Colours are variables in `style.css`, one set per theme. `theme.js` sets `data-theme` on `<html>`; do not use `prefers-color-scheme` in the CSS.
 - While a job runs, `refresh()` polls every 3 seconds. It must not restart a playing video or
   overwrite a hook being typed (`drawnParts`, `drawnHooks`).
 - Put text in with `textContent`, never `innerHTML`: names and hooks are user or AI text.
-- English and Burmese: use `data-t` in HTML and `label()` or `t()` in JavaScript, and add the Burmese to
+- English and Burmese: use `data-t` in HTML (`data-t-label` for a picture button) and `label()` or `t()` in JavaScript, and add the Burmese to
   `i18n.js`. This includes error messages in `server.py`. A test checks that none is missing.
 - A new static file must be added to the list in `static_file()` in `server.py`.
 - Design for a phone first: 360 px wide, large buttons, light and dark mode, and both languages (Burmese is longer).

@@ -97,7 +97,7 @@ def page():
 
 
 @app.get("/static/{name}")
-def static_file(name: Literal["app.js", "i18n.js", "style.css", "manifest.json", "icon.svg"]):
+def static_file(name: Literal["app.js", "i18n.js", "theme.js", "style.css", "manifest.json", "icon.svg"]):
     return FileResponse(STATIC / name, headers={"Cache-Control": "no-cache"})
 
 
@@ -117,6 +117,12 @@ def login(body: Login, response: Response):
     response.set_cookie(
         COOKIE, session_value(), max_age=90 * 86400, httponly=True, samesite="strict"
     )
+    return {"ok": True}
+
+
+@app.post("/api/logout", dependencies=[Depends(signed_in)])
+def logout(response: Response):
+    response.delete_cookie(COOKIE, httponly=True, samesite="strict")
     return {"ok": True}
 
 

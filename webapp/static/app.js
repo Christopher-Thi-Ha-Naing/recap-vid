@@ -5,6 +5,15 @@ const STATES = {
   empty: "Add a video", ready: "Ready", running: "Working", review: "Check the hooks",
   failed: "Stopped by an error", cancelled: "Stopped", done: "Finished",
 };
+const NEXT = {
+  empty: "Choose the video to turn into parts.",
+  ready: "Look over the settings, then write the scripts. This uses Gemini quota.",
+  running: "You can close this page. The PC keeps working.",
+  review: "Edit the hook titles, then make the videos.",
+  failed: "Open Details to see what happened, then continue.",
+  cancelled: "Finished steps are kept. Continue when you are ready.",
+  done: "Watch or download each part.",
+};
 const STEPS = {
   script: [["transcribe", "Listen to the video"], ["plan", "Plan the parts"], ["review", "Polish the text"]],
   video: [["voices", "Record the voices"], ["srt", "Make the subtitles"], ["render", "Make the videos"]],
@@ -14,12 +23,19 @@ let current = null;     // the open project, as last sent by the server
 let drawnHooks = null;  // so a refresh does not overwrite what is being typed
 let drawnParts = null;  // so a refresh does not restart a playing video
 let uploading = null;
+let signedIn = false;
+let settle = null;      // answers the question that is open in the dialog
 let timer = null;
 
 function element(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
   return node;
+}
+
+function mark(node, on, value) {
+  if (on) node.setAttribute("aria-current", value);
+  else node.removeAttribute("aria-current");
 }
 
 function say(text) {
@@ -47,12 +63,28 @@ async function api(method, path, body) {
   }
   const data = await response.json().catch(() => null);
   if (response.status === 401 && path !== "/login") {
+    signedIn = false;
     show("login");
     throw new Error("");
   }
   if (!response.ok) throw new Error(errorText(data));
+  signedIn = path !== "/logout";
   return data;
 }
+
+// Asks before something is stopped, replaced or deleted. Gives true only for the "yes" button
+function ask(question, yes, values = {}) {
+  const box = $("ask");
+  settle?.(false); // an older question that is still open
+  label($("ask-text"), question, values);
+  label($("ask-yes"), yes);
+  box.returnValue = "no"; // stays this way when closed with Esc
+  if (!box.open) box.showModal();
+  return new Promise((resolve) => { settle = resolve; });
+}
+$("ask").onclose = () => {
+  if (!$("ask").open) settle?.($("ask").returnValue === "yes");
+};
 
 // Runs an action from a button: blocks double taps and shows errors
 async function act(button, action) {
@@ -70,9 +102,13 @@ async function act(button, action) {
 function show(view) {
   clearTimeout(timer);
   for (const id of ["login", "home", "project"]) $(id).hidden = id !== view;
-  $("back").hidden = view !== "project";
+  // The login screen is also the front page, so it shows the same introduction as "about"
+  $("welcome").hidden = $("about").hidden = view !== "login" && view !== "about";
+  $("logout").hidden = !signedIn;
+  mark($("nav-home"), view === "home" || view === "project", "page");
+  mark($("nav-about"), view === "about", "page");
   if (view !== "project") {
-    $("heading").textContent = "Recap Studio";
+    document.title = "Recap Studio";
     $("part-list").replaceChildren(); // stops a playing video
     current = drawnHooks = drawnParts = null;
   }
@@ -85,8 +121,12 @@ async function openHome() {
   show("home");
   $("no-projects").hidden = projects.length > 0;
   $("projects").replaceChildren(...projects.map((p) => {
-    const button = element("button", { className: "item", type: "button" },
-      element("span", { textContent: p.name }), label(element("span"), STATES[p.state]));
+    const facts = element("span", { className: "facts" },
+      label(element("span", { className: "badge " + p.state }), STATES[p.state]));
+    if (p.parts.length) facts.append(label(element("span"), "Parts: {n}", { n: p.parts.length }));
+    // The id starts with the date the project was made
+    facts.append(element("span", { textContent: p.id.replace(/^(\d{4})(\d\d)(\d\d).*/, "$1-$2-$3") }));
+    const button = element("button", { type: "button" }, element("strong", { textContent: p.name }), facts);
     button.onclick = () => { location.hash = p.id; };
     return element("li", {}, button);
   }));
@@ -111,7 +151,10 @@ function draw(project, first = false) {
   const stopped = state === "failed" || state === "cancelled";
 
   $("heading").textContent = project.name;
+  document.title = `${project.name} - Recap Studio`;
   label($("status"), STATES[state]);
+  label($("next"), NEXT[state]);
+  drawStages(project);
   $("add-video").hidden = hasVideo;
   $("cancel").hidden = !running;
   $("delete").hidden = running;
@@ -154,13 +197,28 @@ async function refresh() {
   }
 }
 
+// Where the project is on the way from a video to finished parts
+function drawStages({ state, phase, episodes }) {
+  let at = phase === "script" ? 1 : 3;
+  if (state === "empty") at = 0;
+  else if (state === "review") at = 2;
+  else if (state === "done") at = 4;
+  else if (state === "ready") at = episodes.length ? 2 : 1;
+  [...$("stages").children].forEach((stage, i) => {
+    stage.className = i < at ? "done" : i === at ? "now" : "";
+    mark(stage, i === at, "step");
+  });
+}
+
 function drawSteps({ state, phase, progress }) {
   const steps = STEPS[phase];
   const at = steps.findIndex(([key]) => key === progress.step);
   $("steps").hidden = state !== "running";
   $("steps").replaceChildren(...steps.map(([, text], i) => {
     const percent = i === at && progress.percent !== null ? ` (${progress.percent}%)` : "";
-    return element("li", { className: i < at ? "done" : i === at ? "now" : "" }, label(element("span"), text), percent);
+    const step = element("li", { className: i < at ? "done" : i === at ? "now" : "" }, label(element("span"), text), percent);
+    if (percent) step.append(element("progress", { max: 100, value: progress.percent }));
+    return step;
   }));
 }
 
@@ -234,7 +292,7 @@ async function drawInbox() {
   const files = await api("GET", "/inbox");
   $("inbox").hidden = !files.length;
   $("inbox-files").replaceChildren(...files.map((file) => {
-    const button = element("button", { className: "item", type: "button" },
+    const button = element("button", { type: "button" },
       element("span", { textContent: file.name }),
       element("span", { textContent: `${Math.max(1, Math.round(file.size / 1e6))} MB` }));
     button.onclick = () => act(button, async () => {
@@ -306,18 +364,18 @@ $("create").onsubmit = (event) => {
 $("settings").onsubmit = (event) => event.preventDefault();
 $("write").onclick = () => act($("write"), () => start("script"));
 $("render").onclick = () => act($("render"), () => start("video"));
-$("replan").onclick = () => {
-  if (confirm(t("Write new scripts? This uses Gemini quota. The current videos move to an old folder on the PC."))) {
+$("replan").onclick = async () => {
+  if (await ask("Write new scripts? This uses Gemini quota. The current videos move to an old folder on the PC.", "Write new scripts")) {
     act($("replan"), () => start("script", true));
   }
 };
-$("cancel").onclick = () => {
-  if (confirm(t("Stop this run? You can continue it later."))) {
+$("cancel").onclick = async () => {
+  if (await ask("Stop this run? You can continue it later.", "Stop")) {
     act($("cancel"), async () => draw(await api("POST", `/projects/${current.id}/cancel`)));
   }
 };
-$("delete").onclick = () => {
-  if (confirm(t("Delete \"{name}\" with its video and all results? This cannot be undone.", { name: current.name }))) {
+$("delete").onclick = async () => {
+  if (await ask("Delete \"{name}\" with its video and all results? This cannot be undone.", "Delete project", { name: current.name })) {
     act($("delete"), async () => {
       const id = current.id;
       $("part-list").replaceChildren(); // lets go of the video files first
@@ -327,21 +385,30 @@ $("delete").onclick = () => {
     });
   }
 };
-$("back").onclick = () => { location.hash = ""; };
+$("theme").onclick = switchTheme;
+$("logout").onclick = () => act($("logout"), async () => {
+  if (uploading) throw new Error("Wait for the upload to finish");
+  await api("POST", "/logout");
+  if (location.hash) location.hash = ""; // this calls route()
+  else await route();
+});
 
 async function route() {
+  if ($("ask").open) $("ask").close("no");
   if (uploading) {
     if (location.hash.slice(1) === current?.id) return;
-    if (!confirm(t("Stop the upload?"))) {
+    if (!await ask("Stop the upload?", "Stop")) {
       location.hash = current.id;
       return;
     }
-    uploading.abort();
+    uploading?.abort(); // it may have finished while the question was open
   }
   say("");
   try {
     const id = location.hash.slice(1);
-    await (id ? openProject(id) : openHome());
+    if (id === "about") show("about");
+    else await (id ? openProject(id) : openHome());
+    window.scrollTo(0, 0);
   } catch (error) {
     say(error.message);
   }

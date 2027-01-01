@@ -88,6 +88,17 @@ class WebApp(unittest.TestCase):
                 checked += 1
         self.assertGreaterEqual(checked, 11)
 
+    def test_sign_out(self):
+        self.sign_in()
+        self.assertEqual(self.client.get("/api/projects").status_code, 200)
+        self.assertEqual(self.client.post("/api/logout").status_code, 200)
+        self.assertEqual(self.client.get("/api/projects").status_code, 401)
+
+    def test_every_static_file_is_served(self):
+        for path in server.STATIC.iterdir():
+            url = "/" if path.name == "index.html" else f"/static/{path.name}"
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+
     def test_wrong_codes_are_limited(self):
         for _ in range(10):
             self.assertEqual(self.client.post("/api/login", json={"code": "nope"}).status_code, 401)
@@ -185,6 +196,7 @@ class Languages(unittest.TestCase):
         html = re.findall(r"<\w+[^>]* data-t>([^<]+)<", read("index.html"))
         used = {" ".join(text.split()) for text in html}
         used |= set(re.findall(r'data-t-placeholder="([^"]+)"', read("index.html")))
+        used |= set(re.findall(r'data-t-label="([^"]+)"', read("index.html")))
         source = Path(server.__file__).read_text(encoding="utf-8")
         used |= set(re.findall(r'HTTPException\(\d+, "([^"]+)"\)', source))
         script = [json.loads(s) for s in re.findall(r'"(?:[^"\\\\\n]|\\\\.)*"', read("app.js"))]

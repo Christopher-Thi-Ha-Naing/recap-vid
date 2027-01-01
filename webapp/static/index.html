@@ -3,31 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Turns one long video into short vertical recaps with Burmese narration.">
 <meta name="theme-color" content="#14213d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Recap Studio</title>
 <link rel="manifest" href="/static/manifest.json">
 <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<script src="/static/theme.js"></script>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header>
-  <button id="back" class="plain" hidden data-t>Back</button>
-  <h1 id="heading">Recap Studio</h1>
-  <button id="language" class="plain" type="button"></button>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#"><img src="/static/icon.svg" alt="" width="34" height="34">Recap Studio</a>
+    <nav>
+      <a id="nav-home" href="#" data-t>Projects</a>
+      <a id="nav-about" href="#about" data-t>How it works</a>
+      <button id="logout" type="button" hidden data-t>Sign out</button>
+    </nav>
+    <div class="tools">
+      <button id="theme" type="button" data-t-label="Light or dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+      </button>
+      <button id="language" type="button"></button>
+    </div>
+  </div>
 </header>
-<p id="message" role="alert" hidden></p>
 
-<main>
-  <form id="login" hidden>
-    <label for="code" data-t>Access code</label>
-    <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-    <p class="hint" data-t>It is shown in the window where you started the app on your PC.</p>
-    <button data-t>Open</button>
-  </form>
+<main class="wrap">
+  <p id="message" role="alert" hidden></p>
+
+  <section id="welcome" hidden>
+    <div class="pitch">
+      <h1><span data-t>One long video in.</span> <span data-t>Short Burmese recaps out.</span></h1>
+      <p class="lead" data-t>Recap Studio finds the story, writes the script, records the voices and cuts vertical videos that are ready to post.</p>
+      <form id="login" class="card" hidden>
+        <label for="code" data-t>Access code</label>
+        <div class="row">
+          <input id="code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button data-t>Open</button>
+        </div>
+        <p class="hint" data-t>It is shown in the window where you started the app on your PC.</p>
+      </form>
+    </div>
+    <!-- One wide scene, and three 9:16 parts cut from that same scene -->
+    <svg class="art" viewBox="0 0 640 500" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d2c55"/><stop offset=".55" stop-color="#a8506a"/><stop offset=".8" stop-color="#f4a259"/>
+        </linearGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e08f5c"/><stop offset="1" stop-color="#26305a"/>
+        </linearGradient>
+        <path id="stupa" d="M0-62 2-46 5-34C7-26 16-24 18-12L24-10V-5H30V0H-30V-5H-24V-10L-18-12C-16-24-7-26-5-34L-2-46Z"/>
+        <symbol id="scene" viewBox="0 0 640 200">
+          <rect width="640" height="200" fill="url(#sky)"/>
+          <circle cx="322" cy="92" r="27" fill="#ffe2a0"/>
+          <path d="M0 128 70 96 150 122 250 88 350 126 450 92 540 118 640 90V160H0Z" fill="#6d3f63"/>
+          <path d="M0 146Q90 128 190 144T400 142T640 136V170H0Z" fill="#33284f"/>
+          <g fill="#1c1c3d">
+            <use href="#stupa" transform="translate(126 148) scale(1.3)"/>
+            <use href="#stupa" transform="translate(74 150) scale(.6)"/>
+            <use href="#stupa" transform="translate(178 149) scale(.5)"/>
+            <use href="#stupa" transform="translate(468 146) scale(.55)"/>
+            <path d="M544 156C540 120 546 96 556 70L561 71C553 98 551 122 554 156ZM558 72C540 58 526 62 518 74 532 66 544 68 558 72ZM558 72C554 54 540 46 526 48 542 52 550 60 558 72ZM558 72C564 54 580 50 592 56 576 56 568 62 558 72ZM558 72C576 64 590 72 594 86 584 76 572 72 558 72Z"/>
+          </g>
+          <rect y="156" width="640" height="44" fill="url(#river)"/>
+          <path d="M296 162H348L340 168H304Z" fill="#ffe2a0" opacity=".7"/>
+          <path d="M282 180Q320 194 364 176 352 196 320 196 292 196 282 180ZM318 184V162L323 158 328 162V184Z" fill="#14152f"/>
+          <circle cx="323" cy="154" r="4.5" fill="#14152f"/>
+        </symbol>
+        <clipPath id="rounded"><rect width="640" height="200" rx="14"/></clipPath>
+      </defs>
+      <g clip-path="url(#rounded)">
+        <use href="#scene" width="640" height="200"/>
+        <path d="M0 0H640V200H0ZM70 4V196H178V4ZM268 4V196H376V4ZM504 4V196H612V4Z" fill="#0b1020" fill-rule="evenodd" opacity=".5"/>
+      </g>
+      <g class="cuts">
+        <path d="M70 4H178V196H70ZM268 4H376V196H268ZM504 4H612V196H504Z"/>
+        <path class="guides" d="M70 200 40 240M178 200 190 240M268 200 246 240M376 200 396 240M504 200 452 240M612 200 602 240"/>
+      </g>
+      <g class="crops">
+        <svg x="40" y="240" width="150" height="260" viewBox="70 13 108 187"><use href="#scene" width="640" height="200"/></svg>
+        <svg x="246" y="240" width="150" height="260" viewBox="268 13 108 187"><use href="#scene" width="640" height="200"/></svg>
+        <svg x="452" y="240" width="150" height="260" viewBox="504 13 108 187"><use href="#scene" width="640" height="200"/></svg>
+        <path class="title" d="M62 256H168V274H62ZM268 256H374V274H268ZM474 256H580V274H474Z"/>
+        <path class="subtitle" d="M66 466H164M84 479H146M272 466H370M296 479H346M478 466H576M490 479H564"/>
+      </g>
+    </svg>
+  </section>
+
+  <section id="about" hidden>
+    <h2 data-t>How it works</h2>
+    <ol class="how">
+      <li><h3 data-t>Add a video</h3><p data-t>Upload it from your phone, or choose one that is already on the PC.</p></li>
+      <li><h3 data-t>Write scripts</h3><p data-t>The PC turns speech into text. Gemini splits the story into parts and writes the narration.</p></li>
+      <li><h3 data-t>Check the hooks</h3><p data-t>Read the opening title of each part and change any you do not like.</p></li>
+      <li><h3 data-t>Make videos</h3><p data-t>Character voices, subtitles and matching clips become vertical videos to watch or download.</p></li>
+    </ol>
+    <h2 data-t>Under the hood</h2>
+    <dl class="built">
+      <div><dt data-t>Speech to text</dt><dd>faster-whisper</dd></div>
+      <div><dt data-t>Story and scripts</dt><dd>Google Gemini</dd></div>
+      <div><dt data-t>Burmese voices</dt><dd>edge-tts</dd></div>
+      <div><dt data-t>Cutting and subtitles</dt><dd>FFmpeg</dd></div>
+      <div><dt data-t>Server</dt><dd>Python, FastAPI</dd></div>
+      <div><dt data-t>This page</dt><dd>HTML, CSS, JavaScript</dd></div>
+    </dl>
+  </section>
 
   <section id="home" hidden>
-    <form id="create">
+    <h1 data-t>Projects</h1>
+    <form id="create" class="card">
       <label for="name" data-t>New project</label>
       <div class="row">
         <input id="name" maxlength="100" placeholder="Name of the video" data-t-placeholder="Name of the video" required>
@@ -35,73 +123,119 @@
       </div>
     </form>
     <ul id="projects"></ul>
-    <p id="no-projects" class="hint" hidden data-t>No projects yet. Create one to add a video.</p>
+    <p id="no-projects" class="blank" hidden data-t>No projects yet. Create one to add a video.</p>
   </section>
 
   <section id="project" hidden>
-    <p id="status" class="status" aria-live="polite"></p>
-    <ol id="steps" hidden></ol>
-    <button id="cancel" class="danger" hidden data-t>Stop</button>
+    <a class="back" href="#" data-t>All projects</a>
+    <h1 id="heading"></h1>
+    <ol id="stages">
+      <li data-t>Video</li>
+      <li data-t>Scripts</li>
+      <li data-t>Hooks</li>
+      <li data-t>Parts</li>
+    </ol>
 
-    <div id="add-video" hidden>
-      <label for="file" data-t>Video from this phone</label>
-      <input id="file" type="file" accept="video/*">
-      <progress id="upload" max="100" value="0" hidden></progress>
-      <p class="hint" data-t>Keep this page open until the upload finishes.</p>
-      <div id="inbox" hidden>
-        <h2 data-t>Or a video on the PC</h2>
-        <ul id="inbox-files"></ul>
-      </div>
-      <p class="hint" data-t>To list videos already on the PC, put them in the project's inbox folder.</p>
-    </div>
-
-    <div id="parts" hidden>
-      <h2 data-t>Videos</h2>
-      <div id="part-list"></div>
-    </div>
-
-    <div id="hooks" hidden>
-      <h2 data-t>Hook titles</h2>
-      <p class="hint" data-t>Leave one empty for no hook.</p>
-      <div id="hook-list"></div>
-    </div>
-
-    <form id="settings" hidden>
-      <details>
-        <summary data-t>Settings</summary>
-        <label for="hook-mode" data-t>Hook</label>
-        <select id="hook-mode">
-          <option value="title" data-t>Show as a title</option>
-          <option value="voice" data-t>Read aloud</option>
-          <option value="both" data-t>Show and read aloud</option>
-          <option value="none" data-t>Off</option>
-        </select>
-        <label for="hook-seconds" data-t>Title time (seconds)</label>
-        <input id="hook-seconds" type="number" min="0.5" max="15" step="0.5" required>
-        <div id="plan-settings">
-          <label for="episode-seconds" data-t>Length of each part (seconds)</label>
-          <input id="episode-seconds" type="number" min="20" max="600" step="1" required>
-          <label for="source-minutes" data-t>Source video per part (minutes)</label>
-          <input id="source-minutes" type="number" min="0.5" max="300" step="any" required>
-          <p class="hint" data-t>Fewer minutes per part means more parts. After the scripts are written,
-            changes to these two apply when you write new scripts.</p>
+    <div class="columns">
+      <div class="work">
+        <div class="card">
+          <p id="status" class="status" aria-live="polite"></p>
+          <p id="next" class="hint"></p>
+          <ol id="steps" hidden></ol>
+          <button id="cancel" class="danger" hidden data-t>Stop</button>
         </div>
-      </details>
-    </form>
 
-    <div class="actions">
-      <button id="write" hidden data-t>Write scripts</button>
-      <button id="render" hidden data-t>Make videos</button>
-      <button id="replan" class="plain" hidden data-t>Write new scripts</button>
+        <div id="add-video" class="card" hidden>
+          <label for="file" data-t>Video from this phone</label>
+          <input id="file" type="file" accept="video/*">
+          <progress id="upload" max="100" value="0" hidden></progress>
+          <p class="hint" data-t>Keep this page open until the upload finishes.</p>
+          <div id="inbox" hidden>
+            <h2 data-t>Or a video on the PC</h2>
+            <ul id="inbox-files"></ul>
+          </div>
+          <p class="hint" data-t>To list videos already on the PC, put them in the project's inbox folder.</p>
+        </div>
+
+        <div id="parts" hidden>
+          <h2 data-t>Videos</h2>
+          <div id="part-list"></div>
+        </div>
+
+        <div id="hooks" hidden>
+          <h2 data-t>Hook titles</h2>
+          <p class="hint" data-t>Leave one empty for no hook.</p>
+          <div id="hook-list"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <form id="settings" class="card" hidden>
+          <details>
+            <summary data-t>Settings</summary>
+            <label for="hook-mode" data-t>Hook</label>
+            <select id="hook-mode">
+              <option value="title" data-t>Show as a title</option>
+              <option value="voice" data-t>Read aloud</option>
+              <option value="both" data-t>Show and read aloud</option>
+              <option value="none" data-t>Off</option>
+            </select>
+            <label for="hook-seconds" data-t>Title time (seconds)</label>
+            <input id="hook-seconds" type="number" min="0.5" max="15" step="0.5" required>
+            <div id="plan-settings">
+              <label for="episode-seconds" data-t>Length of each part (seconds)</label>
+              <input id="episode-seconds" type="number" min="20" max="600" step="1" required>
+              <label for="source-minutes" data-t>Source video per part (minutes)</label>
+              <input id="source-minutes" type="number" min="0.5" max="300" step="any" required>
+              <p class="hint" data-t>Fewer minutes per part means more parts. After the scripts are written,
+                changes to these two apply when you write new scripts.</p>
+            </div>
+          </details>
+        </form>
+
+        <div class="actions">
+          <button id="write" hidden data-t>Write scripts</button>
+          <button id="render" hidden data-t>Make videos</button>
+          <button id="replan" class="plain" hidden data-t>Write new scripts</button>
+        </div>
+
+        <details id="log-box" class="card" hidden>
+          <summary data-t>Details</summary>
+          <pre id="log"></pre>
+        </details>
+        <button id="delete" class="danger" hidden data-t>Delete project</button>
+      </div>
     </div>
-
-    <details id="log-box" hidden>
-      <summary data-t>Details</summary>
-      <pre id="log"></pre>
-    </details>
-    <button id="delete" class="plain danger" hidden data-t>Delete project</button>
   </section>
 </main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <p class="brand"><img src="/static/icon.svg" alt="" width="28" height="28">Recap Studio</p>
+      <p data-t>Long videos into short Burmese recaps, made on your own PC.</p>
+    </div>
+    <div>
+      <h2 data-t>Privacy and rights</h2>
+      <p data-t>Videos stay on your PC. Transcript text goes to Google Gemini, and narration text to Microsoft text to speech. Only use videos you have the right to use.</p>
+    </div>
+    <ul>
+      <li><a href="#" data-t>Projects</a></li>
+      <li><a href="#about" data-t>How it works</a></li>
+      <li><a href="https://github.com/Christopher-Thi-Ha-Naing/recap-vid" target="_blank" rel="noopener" data-t>Source code</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog id="ask" aria-labelledby="ask-text">
+  <form method="dialog">
+    <p id="ask-text"></p>
+    <div class="row">
+      <button class="plain" value="no" data-t>Cancel</button>
+      <button id="ask-yes" value="yes"></button>
+    </div>
+  </form>
+</dialog>
 <script src="/static/i18n.js"></script>
 <script src="/static/app.js"></script>
 </body>

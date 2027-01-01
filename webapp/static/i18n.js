@@ -4,7 +4,34 @@
 // The English text is the key. test_webapp.py checks that none is missing.
 const BURMESE = {
   // page
-  "Back": "နောက်သို့",
+  "Projects": "ပရောဂျက်များ",
+  "How it works": "ဘယ်လို အလုပ်လုပ်လဲ",
+  "Sign out": "ထွက်မယ်",
+  "Light or dark mode": "အလင်း သို့မဟုတ် အမှောင် ပုံစံ",
+  "One long video in.": "ဗီဒီယိုအရှည် တစ်ခုကနေ",
+  "Short Burmese recaps out.": "မြန်မာလို အကျဉ်းချုပ် ဗီဒီယိုတိုများ",
+  "Recap Studio finds the story, writes the script, records the voices and cuts vertical videos that are ready to post.": "Recap Studio က ဇာတ်လမ်းကို ရှာပြီး ဇာတ်ညွှန်းရေး၊ အသံသွင်းကာ တင်ဖို့အသင့် ဒေါင်လိုက်ဗီဒီယိုတွေ ဖြတ်ပေးပါတယ်။",
+  "Upload it from your phone, or choose one that is already on the PC.": "ဖုန်းကနေ တင်ပါ၊ ဒါမှမဟုတ် PC ထဲမှာ ရှိပြီးသားကို ရွေးပါ။",
+  "The PC turns speech into text. Gemini splits the story into parts and writes the narration.": "PC က အသံကို စာသားပြောင်းပါတယ်။ Gemini က ဇာတ်လမ်းကို အပိုင်းခွဲပြီး ဇာတ်ကြောင်းပြောစာ ရေးပါတယ်။",
+  "Read the opening title of each part and change any you do not like.": "အပိုင်းတိုင်းရဲ့ အဖွင့်ခေါင်းစဉ်ကို ဖတ်ပြီး မကြိုက်တာကို ပြင်ပါ။",
+  "Character voices, subtitles and matching clips become vertical videos to watch or download.": "ဇာတ်ကောင်အသံ၊ စာတန်းထိုးနဲ့ ကိုက်ညီတဲ့ အခန်းတွေကို ပေါင်းပြီး ကြည့်ဖို့ ဒါမှမဟုတ် ဒေါင်းလုဒ်လုပ်ဖို့ ဒေါင်လိုက်ဗီဒီယို ဖြစ်လာပါမယ်။",
+  "Under the hood": "နောက်ကွယ်က နည်းပညာ",
+  "Speech to text": "အသံမှ စာသား",
+  "Story and scripts": "ဇာတ်လမ်းနဲ့ ဇာတ်ညွှန်း",
+  "Burmese voices": "မြန်မာအသံ",
+  "Cutting and subtitles": "ဖြတ်တောက်ခြင်းနဲ့ စာတန်းထိုး",
+  "Server": "ဆာဗာ",
+  "This page": "ဒီစာမျက်နှာ",
+  "All projects": "ပရောဂျက်အားလုံး",
+  "Video": "ဗီဒီယို",
+  "Scripts": "ဇာတ်ညွှန်း",
+  "Hooks": "Hook များ",
+  "Parts": "အပိုင်းများ",
+  "Long videos into short Burmese recaps, made on your own PC.": "ဗီဒီယိုအရှည်တွေကို ကိုယ့် PC ပေါ်မှာပဲ မြန်မာလို အကျဉ်းချုပ် ဗီဒီယိုတိုတွေ လုပ်ပေးပါတယ်။",
+  "Privacy and rights": "ကိုယ်ရေးလုံခြုံမှုနဲ့ မူပိုင်ခွင့်",
+  "Videos stay on your PC. Transcript text goes to Google Gemini, and narration text to Microsoft text to speech. Only use videos you have the right to use.": "ဗီဒီယိုတွေက ကိုယ့် PC ထဲမှာပဲ ရှိပါတယ်။ ဗီဒီယိုထဲက စကားပြောစာသားကို Google Gemini ဆီ၊ ဇာတ်ကြောင်းပြောစာကို Microsoft ရဲ့ စာမှအသံ ဝန်ဆောင်မှုဆီ ပို့ပါတယ်။ အသုံးပြုခွင့်ရှိတဲ့ ဗီဒီယိုတွေကိုပဲ သုံးပါ။",
+  "Source code": "ကုဒ်မူရင်း",
+  "Cancel": "မလုပ်တော့ပါ",
   "Access code": "ဝင်ရောက်ရန် ကုဒ်",
   "It is shown in the window where you started the app on your PC.": "PC မှာ app ဖွင့်ထားတဲ့ window ထဲမှာ ကုဒ်ကို ပြထားပါတယ်။",
   "Open": "ဝင်မယ်",
@@ -49,12 +76,22 @@ const BURMESE = {
   "Make the subtitles": "စာတန်းထိုး ပြုလုပ်ခြင်း",
   "Make the videos": "ဗီဒီယို ပြုလုပ်ခြင်း",
 
+  // what to do next, for each state
+  "Choose the video to turn into parts.": "အပိုင်းတွေ ခွဲမယ့် ဗီဒီယိုကို ရွေးပါ။",
+  "Look over the settings, then write the scripts. This uses Gemini quota.": "ဆက်တင်တွေကို ကြည့်ပြီး ဇာတ်ညွှန်းရေးပါ။ Gemini quota ကို သုံးပါမယ်။",
+  "You can close this page. The PC keeps working.": "ဒီစာမျက်နှာကို ပိတ်လို့ရပါတယ်။ PC က ဆက်လုပ်နေပါမယ်။",
+  "Edit the hook titles, then make the videos.": "Hook ခေါင်းစဉ်တွေကို ပြင်ပြီး ဗီဒီယိုတွေ လုပ်ပါ။",
+  "Open Details to see what happened, then continue.": "ဘာဖြစ်သွားလဲ သိဖို့ အသေးစိတ်ကို ဖွင့်ကြည့်ပြီး ဆက်လုပ်ပါ။",
+  "Finished steps are kept. Continue when you are ready.": "ပြီးသားအဆင့်တွေကို သိမ်းထားပါတယ်။ အဆင်သင့်ဖြစ်ရင် ဆက်လုပ်ပါ။",
+  "Watch or download each part.": "အပိုင်းတစ်ခုချင်းစီကို ကြည့်ပါ၊ ဒါမှမဟုတ် ဒေါင်းလုဒ်လုပ်ပါ။",
+
   // buttons and messages that change
   "Write scripts": "ဇာတ်ညွှန်း ရေးမယ်",
   "Continue": "ဆက်လုပ်မယ်",
   "Make videos": "ဗီဒီယို လုပ်မယ်",
   "Make videos again with changes": "ပြင်ထားတာတွေနဲ့ ဗီဒီယို ပြန်လုပ်မယ်",
   "Part {n}": "အပိုင်း {n}",
+  "Parts: {n}": "အပိုင်း: {n}",
   "Download": "ဒေါင်းလုဒ်",
   "Copying the video": "ဗီဒီယိုကို ကူးနေပါတယ်",
   "Uploading {n}%": "ဗီဒီယို တင်နေပါတယ် {n}%",
@@ -64,6 +101,7 @@ const BURMESE = {
   "Something went wrong on the PC": "PC မှာ အမှားတစ်ခု ဖြစ်သွားပါတယ်",
   "Cannot reach the PC. Is the app still running there?": "PC ကို ချိတ်ဆက်လို့ မရပါ။ PC မှာ app ဖွင့်ထားသေးလား စစ်ပါ။",
   "The upload was interrupted. Try again.": "ဗီဒီယိုတင်တာ ပြတ်သွားပါတယ်။ ထပ်ကြိုးစားပါ။",
+  "Wait for the upload to finish": "ဗီဒီယိုတင်တာ ပြီးတဲ့အထိ စောင့်ပါ",
   "The upload was stopped.": "ဗီဒီယိုတင်တာကို ရပ်လိုက်ပါပြီ။",
   "Write new scripts? This uses Gemini quota. The current videos move to an old folder on the PC.": "ဇာတ်ညွှန်းအသစ် ရေးမှာလား။ Gemini quota ကို သုံးပါမယ်။ လက်ရှိဗီဒီယိုတွေကို PC ထဲက old ဖိုင်တွဲကို ရွှေ့ထားပါမယ်။",
   "Stop this run? You can continue it later.": "ရပ်မှာလား။ နောက်မှ ဆက်လုပ်လို့ ရပါတယ်။",
@@ -119,6 +157,10 @@ function applyLanguage() {
   }
   for (const node of document.querySelectorAll("[data-t-placeholder]")) {
     node.placeholder = t(node.dataset.tPlaceholder);
+  }
+  for (const node of document.querySelectorAll("[data-t-label]")) { // buttons with only a picture
+    node.title = t(node.dataset.tLabel);
+    node.setAttribute("aria-label", node.title);
   }
   const button = document.getElementById("language");
   button.textContent = language === "my" ? "English" : "မြန်မာ";

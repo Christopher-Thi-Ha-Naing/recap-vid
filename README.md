@@ -5,6 +5,12 @@ Burmese narration, character voices, subtitles and a hook title.
 
 Run it from the command line, or from your phone with the web app (English and Burmese).
 
+![The web app's front page on a PC](docs/front-page.png)
+
+![The web app on a phone: projects, hook titles, a run in progress, and Burmese in dark mode](docs/phone.png)
+
+The screenshots use demo projects.
+
 ## How it works
 
 | Step | Script | Result |
@@ -71,7 +77,8 @@ If Windows Firewall asks, allow **private networks** only.
 5. **Make videos:** records the voices and renders the parts. This does not use Gemini.
 6. **Watch or download** each part.
 
-The button at the top right switches between English and Burmese.
+The buttons at the top right switch between light and dark mode, and between English and Burmese.
+**How it works** explains the steps, and **Sign out** asks for the access code again on that device.
 
 ### Good to know
 
@@ -90,8 +97,9 @@ reload the page.
 
 | File | What it is |
 |---|---|
-| `index.html` | All the screens |
-| `style.css` | The look, with light and dark mode |
+| `index.html` | All the screens, with the header and footer |
+| `style.css` | The look, with the colours of both themes at the top |
+| `theme.js` | Light and dark mode, and remembering the choice |
 | `app.js` | What the screens do, and the calls to the server |
 | `i18n.js` | The Burmese text and the language button |
 | `manifest.json`, `icon.svg` | Name and icon for the home screen |
